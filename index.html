@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alaaeddine Bousselmi — Volume 1: The Engineer</title>
+<meta name="description" content="Alaaeddine Bousselmi — AI engineering student at MedTech, Tunis. LangGraph agents, RAG, FastAPI. Portfolio told as a manga volume.">
+<meta property="og:title" content="Alaaeddine Bousselmi — Volume 1: The Engineer">
+<meta property="og:description" content="AI agents that know when to stop. RAG that cites its sources. A portfolio drawn in ink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='6' fill='%23c8102e'/%3E%3Ctext x='32' y='44' font-size='30' text-anchor='middle' fill='%23f3efe4' font-family='serif' font-weight='900'%3E技%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#ecE7da; --paper-2:#e2dccb; --ink:#000; --ink-soft:#2a2724;
+  --seal:#c8102e; --tone:#8f8a80; --gold:#e8b23a;
+  --disp:'Dela Gothic One', 'Zen Kaku Gothic New', sans-serif;
+  --body:'Zen Kaku Gothic New', system-ui, sans-serif;
+  --brush:'Yuji Boku', serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;overflow-x:hidden;cursor:crosshair}
+/* paper grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--seal);outline-offset:3px}
+.tone{background-image:radial-gradient(var(--ink) 1.1px,transparent 1.3px);background-size:7px 7px}
+.tone-light{background-image:radial-gradient(rgba(0,0,0,.28) 1px,transparent 1.2px);background-size:6px 6px}
+
+/* progress brush */
+#brush{position:fixed;left:0;top:0;height:6px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--seal);z-index:100;
+  clip-path:polygon(0 30%,100% 0,99% 100%,0 80%)}
+
+/* nav */
+nav{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:10px}
+nav a{font-family:var(--brush);writing-mode:vertical-rl;text-decoration:none;font-size:1.05rem;padding:8px 5px;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,background .15s}
+nav a:hover{background:var(--ink);color:var(--paper);transform:translate(-2px,-2px)}
+nav a.on{background:var(--seal);color:var(--paper);border-color:var(--paper);box-shadow:3px 3px 0 var(--ink);transform:translate(-2px,-2px)}
+
+/* ================= HERO ================= */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--paper);border-bottom:6px solid var(--ink)}
+#speed{position:absolute;inset:0;width:100%;height:100%}
+.hero-kanji{position:absolute;right:6vw;top:50%;transform:translateY(-50%);font-family:var(--brush);font-size:min(34vh,26vw);line-height:.9;writing-mode:vertical-rl;color:var(--ink);opacity:.09;user-select:none}
+.hero-inner{position:relative;z-index:3;height:100%;display:grid;place-content:center;padding:0 6vw;text-align:left}
+.vol{font-family:var(--brush);font-size:1.25rem;display:flex;gap:.8rem;align-items:center;opacity:0;animation:fadeIn .4s 1.5s forwards}
+.vol span{background:var(--ink);color:var(--paper);padding:.1rem .6rem}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(3.2rem,11.5vw,10.5rem);line-height:.86;letter-spacing:-.01em;margin:.4rem 0 .2rem}
+h1 .l{display:block;transform:translateX(-120vw) skewX(-14deg);animation:slam .55s cubic-bezier(.2,1.3,.4,1) forwards}
+h1 .l:nth-child(1){animation-delay:.75s}
+h1 .l:nth-child(2){animation-delay:1s;-webkit-text-stroke:3px var(--ink);color:transparent;padding-left:.35em}
+.tagline{max-width:36ch;font-size:clamp(1.05rem,2vw,1.35rem);font-weight:500;background:var(--paper);border:3px solid var(--ink);padding:.9rem 1.1rem;box-shadow:6px 6px 0 var(--ink);position:relative;margin-top:1.4rem;opacity:0;animation:pop .35s 1.6s cubic-bezier(.2,1.6,.5,1) forwards}
+.tagline::after{content:"";position:absolute;left:38px;top:-21px;border:10px solid transparent;border-bottom:12px solid var(--ink)}
+.tagline::before{content:"";position:absolute;left:41px;top:-13px;border:7px solid transparent;border-bottom:9px solid var(--paper);z-index:2}
+.seal{position:absolute;z-index:4;right:9vw;bottom:13vh;width:clamp(92px,11vw,140px);aspect-ratio:1;background:var(--seal);color:var(--paper);display:grid;place-items:center;font-family:var(--brush);font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1;border-radius:8px;transform:rotate(-8deg) scale(3);opacity:0;animation:stamp .3s 1.9s cubic-bezier(.3,1.6,.5,1) forwards;box-shadow:inset 0 0 0 5px var(--seal),inset 0 0 0 8px var(--paper)}
+.seal small{display:block;font-size:.42em;text-align:center;margin-top:.3em;font-family:var(--disp)}
+.slash{position:absolute;inset:0;z-index:5;pointer-events:none}
+.slash i{position:absolute;left:-10%;top:48%;width:120%;height:10px;background:var(--ink);transform:rotate(-12deg) scaleX(0);transform-origin:0 50%;animation:cut .35s .2s cubic-bezier(.7,0,.2,1) forwards, vanish .3s .6s forwards}
+.slash i:nth-child(2){top:54%;height:4px;background:var(--seal);animation-delay:.3s,.68s}
+.sfx{position:absolute;z-index:4;font-family:var(--disp);color:var(--ink);-webkit-text-stroke:2px var(--paper);paint-order:stroke;transform:rotate(-14deg) scale(0);animation:pop2 .3s cubic-bezier(.2,1.8,.5,1) forwards}
+.sfx.a{left:5vw;top:13vh;font-size:clamp(2.5rem,6vw,5rem);animation-delay:.5s}
+.sfx.b{right:24vw;top:14vh;font-size:clamp(1.6rem,3vw,2.6rem);transform:rotate(10deg) scale(0);animation-delay:.62s;color:var(--seal)}
+.scroll-hint{position:absolute;bottom:22px;left:6vw;background:var(--paper);padding:.3rem .8rem .3rem .5rem;border:2px solid var(--ink);z-index:4;font-family:var(--brush);font-size:1.1rem;display:flex;align-items:center;gap:.6rem;opacity:0;animation:fadeIn .5s 2.3s forwards}
+.scroll-hint b{display:inline-block;width:2px;height:38px;background:var(--ink);animation:drip 1.4s ease-in-out infinite}
+
+@keyframes slam{to{transform:none}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-3deg)}to{opacity:1;transform:none}}
+@keyframes pop2{to{transform:rotate(-14deg) scale(1)}}
+@keyframes stamp{to{opacity:1;transform:rotate(-8deg) scale(1)}}
+@keyframes cut{to{transform:rotate(-12deg) scaleX(1)}}
+@keyframes vanish{to{opacity:0}}
+@keyframes drip{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* ================= CHAPTER HEADERS ================= */
+section{position:relative;padding:clamp(4rem,9vw,8rem) clamp(1.2rem,6vw,6rem)}
+.ch{display:grid;grid-template-columns:auto 1fr;gap:1.2rem 2rem;align-items:end;margin-bottom:3.2rem;max-width:1180px}
+.ch .num{font-family:var(--brush);font-size:clamp(4rem,10vw,8rem);line-height:.8;color:var(--seal)}
+.ch h2{font-family:var(--disp);font-weight:400;font-size:clamp(2rem,5.4vw,4.2rem);line-height:1}
+.ch p{grid-column:1/-1;max-width:62ch;font-size:1.15rem;color:var(--ink-soft)}
+.ch .jp{font-family:var(--brush);font-size:1.2rem;color:var(--ink-soft);display:block;margin-bottom:.4rem}
+
+/* ================= PROLOGUE ================= */
+.prologue .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;max-width:1180px}
+.panel{position:relative;border:4px solid var(--ink);background:var(--paper);overflow:hidden}
+.prologue .p1{padding:clamp(1.4rem,3vw,2.6rem);clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
+.prologue .p1 p{max-width:56ch;margin-bottom:1rem;font-size:1.12rem}
+.prologue .p1 p:first-child{font-size:1.35rem;font-weight:700;line-height:1.45}
+.prologue .p2{background:var(--ink);color:var(--paper);padding:2rem;display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(4% 0,100% 0,100% 100%,0 100%);margin-left:-3%}
+.stat-list{list-style:none;display:grid;gap:1.1rem}
+.stat-list li{display:grid;grid-template-columns:5.2rem 1fr;align-items:baseline;gap:.8rem;border-bottom:1px dashed rgba(236,231,218,.35);padding-bottom:.8rem}
+.stat-list b{font-family:var(--disp);font-weight:400;font-size:2.2rem;line-height:1;color:var(--gold)}
+.p2 .quote{font-family:var(--brush);font-size:1.35rem;margin-top:1.6rem;line-height:1.4}
+.bubble-small{display:inline-block;margin-top:1.4rem;font-weight:700;border:3px solid var(--ink);border-radius:999px;padding:.5rem 1.1rem;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+
+/* ================= ARCS (timeline) ================= */
+.arcs{background:var(--paper-2)}
+.arc-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1240px}
+.arc{padding:1.6rem 1.3rem 1.4rem;min-height:330px;display:flex;flex-direction:column;transition:transform .2s}
+.arc:nth-child(1){clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.arc:nth-child(2){clip-path:polygon(6% 0,100% 0,100% 100%,0 100%);margin-left:-5%}
+.arc:nth-child(3){clip-path:polygon(0 0,94% 0,100% 100%,0 100%);margin-left:-5%}
+.arc:nth-child(4){clip-path:polygon(0 0,100% 0,100% 100%,6% 100%);margin-left:-5%;background:var(--ink);color:var(--paper)}
+.arc .when{font-family:var(--brush);font-size:1.1rem}
+.arc h3{font-family:var(--disp);font-weight:400;font-size:1.65rem;line-height:1.05;margin:.6rem 0 .25rem}
+.arc .role{font-weight:700;margin-bottom:.8rem}
+.arc p{font-size:.98rem}
+.arc .arc-no{margin-top:auto;padding-top:1rem;font-family:var(--disp);font-size:3.2rem;line-height:1;opacity:.13}
+.arc:nth-child(4) .arc-no{opacity:.4;color:var(--seal)}
+.arc:nth-child(4) .role{color:var(--gold)}
+
+/* ================= TECHNIQUES (projects) ================= */
+.techniques{background:var(--ink);color:var(--paper);overflow:hidden}
+.techniques .ch .num{color:var(--gold)}
+.techniques .ch p{color:#c9c3b4}
+.tech-list{display:grid;gap:22px;max-width:1180px}
+.tech{position:relative;background:var(--paper);color:var(--ink);border:4px solid var(--paper);display:grid;grid-template-columns:minmax(180px,.8fr) 2fr;min-height:250px}
+.tech:nth-child(even){grid-template-columns:2fr minmax(180px,.8fr)}
+.tech:nth-child(even) .emblem{order:2}
+.tech .emblem{position:relative;overflow:hidden;display:grid;place-items:center;background:var(--seal);color:var(--paper);border-right:4px solid var(--ink)}
+.tech:nth-child(even) .emblem{border-right:0;border-left:4px solid var(--ink)}
+.tech:nth-child(3n+2) .emblem{background:var(--ink)}
+.tech:nth-child(3n+3) .emblem{background:var(--gold);color:var(--ink)}
+.emblem canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.emblem .k{position:relative;font-family:var(--brush);font-size:clamp(4.5rem,9vw,7.5rem);line-height:1;text-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.emblem .k-sub{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:var(--disp);font-size:.85rem;letter-spacing:.04em}
+.tech .body{padding:clamp(1.3rem,2.6vw,2.2rem)}
+.tech .move{font-family:var(--brush);color:var(--seal);font-size:1.15rem}
+.tech h3{font-family:var(--disp);font-weight:400;font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.05;margin:.2rem 0 .7rem}
+.tech h3 a{text-decoration:none;background-image:linear-gradient(var(--seal),var(--seal));background-size:0 6px;background-repeat:no-repeat;background-position:0 92%;transition:background-size .3s}
+.tech h3 a:hover{background-size:100% 6px}
+.tech p{max-width:60ch}
+.power{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.1rem}
+.power span{border:2.5px solid var(--ink);padding:.3rem .7rem;font-weight:700;font-size:.92rem;background:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+.power span b{font-family:var(--disp);font-weight:400;color:var(--seal);margin-right:.35rem}
+.reveal-btn{margin-top:1.2rem;font:inherit;font-weight:700;background:none;border:0;border-bottom:3px solid var(--ink);cursor:pointer;padding:0 0 2px}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.more>div{overflow:hidden}
+.tech.open .more{grid-template-rows:1fr}
+.more ul{margin:1rem 0 0 1.2rem;max-width:62ch}
+.more li{margin-bottom:.35rem}
+.team-note{font-size:.88rem;color:var(--ink-soft);margin-top:.6rem;font-style:italic}
+
+/* ================= BATTLE RECORD ================= */
+.record .wins{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1180px}
+.win{padding:1.6rem;text-align:left;position:relative}
+.win .place{font-family:var(--disp);font-size:clamp(3.4rem,7vw,5.5rem);line-height:.9;display:flex;align-items:flex-start;gap:.2rem}
+.win .place sup{font-size:.35em;margin-top:.4em}
+.win:nth-child(1) .place,.win:nth-child(3) .place{color:var(--seal)}
+.win h3{font-family:var(--disp);font-weight:400;font-size:1.35rem;margin:.6rem 0 .3rem}
+.win::after{content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;opacity:.5}
+.guild{margin-top:2rem;max-width:1180px;display:flex;flex-wrap:wrap;gap:14px}
+.guild div{border:3px solid var(--ink);padding:.8rem 1.1rem;background:var(--paper);box-shadow:5px 5px 0 var(--ink)}
+.guild b{display:block;font-family:var(--disp);font-weight:400;font-size:1.05rem}
+
+/* ================= ARSENAL ================= */
+.arsenal{background:var(--paper-2)}
+.scrolls{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;max-width:1180px}
+.scroll{padding:1.4rem 1.4rem 1.6rem;border:4px solid var(--ink);background:var(--paper);position:relative}
+.scroll h3{font-family:var(--disp);font-weight:400;font-size:1.4rem;margin-bottom:.9rem;display:flex;gap:.6rem;align-items:baseline}
+.scroll h3 span{font-family:var(--brush);color:var(--seal);font-size:1.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:.92rem;font-weight:500;padding:.2rem .6rem;border:2px solid var(--ink);border-radius:3px;transition:background .15s,color .15s,transform .15s}
+.chips span:hover{background:var(--ink);color:var(--paper);transform:rotate(-3deg)}
+.langs{margin-top:2rem;font-size:1.1rem;max-width:1180px}
+.langs b{font-family:var(--disp);font-weight:400}
+
+/* ================= FINAL ================= */
+.final{background:var(--ink);color:var(--paper);text-align:center;padding-top:clamp(5rem,12vw,10rem);padding-bottom:clamp(5rem,12vw,10rem);overflow:hidden}
+.final canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.final .inner{position:relative;z-index:2}
+.final .jp-big{font-family:var(--brush);font-size:clamp(3rem,9vw,7rem);line-height:1;color:var(--seal)}
+.final h2{font-family:var(--disp);font-weight:400;font-size:clamp(2.2rem,6vw,5rem);line-height:1;margin:1rem auto 1.2rem;max-width:14ch}
+.final p{max-width:52ch;margin:0 auto;color:#d2ccbd;font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:2.4rem}
+.btn{display:inline-block;font-weight:900;font-size:1.05rem;text-decoration:none;padding:.95rem 1.6rem;background:var(--paper);color:var(--ink);border:3px solid var(--paper);box-shadow:6px 6px 0 var(--seal);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--seal)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--seal)}
+.btn.ghost{background:transparent;color:var(--paper);box-shadow:6px 6px 0 var(--gold)}
+footer{background:var(--ink);color:#8d877b;text-align:center;font-size:.9rem;padding:0 1rem 2.5rem}
+footer .end{font-family:var(--brush);font-size:1.6rem;color:var(--paper);display:block;margin-bottom:.4rem}
+
+/* scroll reveal: ink wipe */
+.rv{clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.rv.in{clip-path:inset(0 0 0 0)}
+.arc.rv.in,.prologue .p1.rv.in,.prologue .p2.rv.in{clip-path:var(--cp)}
+
+/* ink splash on click */
+.splat{position:fixed;pointer-events:none;z-index:95;width:70px;height:70px;margin:-35px 0 0 -35px;animation:splat .6s ease-out forwards}
+@keyframes splat{from{transform:scale(.2) rotate(0);opacity:1}to{transform:scale(1.3) rotate(40deg);opacity:0}}
+
+@media (max-width:900px){
+  nav{display:none}
+  .prologue .grid,.record .wins{grid-template-columns:1fr}
+  .prologue .p2{margin-left:0}
+  .arc-strip{grid-template-columns:1fr 1fr}
+  .arc{margin-left:0!important}
+  .tech,.tech:nth-child(even){grid-template-columns:1fr}
+  .tech .emblem,.tech:nth-child(even) .emblem{order:0;min-height:170px;border:0;border-bottom:4px solid var(--ink)}
+  .hero-kanji{right:-4vw}
+  .seal{right:6vw;bottom:16vh}
+}
+@media (max-width:560px){
+  .arc-strip{grid-template-columns:1fr}
+  .arc{clip-path:none!important;min-height:0}
+  .prologue .p1,.prologue .p2{clip-path:none!important}
+  .sfx.b{display:none}
+  h1 .l:nth-child(2){-webkit-text-stroke:2px var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
+  .rv{clip-path:none}
+}
+</style>
+</head>
+<body>
+<div id="brush" aria-hidden="true"></div>
+
+<nav aria-label="Chapters">
+  <a href="#prologue">序章</a><a href="#arcs">物語</a><a href="#techniques">技</a><a href="#record">戦績</a><a href="#arsenal">武器</a><a href="#final">次へ</a>
+</nav>
+
+<!-- ============ HERO / SPLASH PAGE ============ -->
+<header class="hero" id="top">
+  <canvas id="speed" aria-hidden="true"></canvas>
+  <div class="hero-kanji" aria-hidden="true">技術者</div>
+  <div class="slash" aria-hidden="true"><i></i><i></i></div>
+  <div class="sfx a" aria-hidden="true">ズバッ!!</div>
+  <div class="sfx b" aria-hidden="true">ゴォ…</div>
+  <div class="hero-inner">
+    <p class="vol"><span>Vol. 1</span> The Engineer from Tunis</p>
+    <h1 aria-label="Alaaeddine Bousselmi"><span class="l">Alaaeddine</span><span class="l">Bousselmi</span></h1>
+    <p class="tagline">I build AI agents that know when to stop, and RAG systems that cite their sources or say "I don't know".</p>
+  </div>
+  <div class="seal" aria-hidden="true">AI<br>工<small>AB</small></div>
+  <div class="scroll-hint" aria-hidden="true"><b></b>Turn the page</div>
+</header>
+
+<main>
+<!-- ============ PROLOGUE ============ -->
+<section class="prologue" id="prologue">
+  <div class="ch">
+    <div class="num" aria-hidden="true">序</div>
+    <div><span class="jp">Chapter 1 · Prologue</span><h2>Who is this guy?</h2></div>
+  </div>
+  <div class="grid">
+    <div class="panel p1 rv" style="--cp:polygon(0 0,100% 0,96% 100%,0 100%)">
+      <p>A software engineering student at MedTech (Mediterranean Institute of Technology) in Tunis, training to become an AI engineer.</p>
+      <p>My thing is LLM agents, retrieval-augmented generation and the backend systems that keep them honest. Anyone can make a demo. I care about what comes after it: an eval set, a stop rule, a human approving every write, the cost per request and the p95 latency.</p>
+      <p>Most recently I interned at Unfrauded, building agentic insurance-fraud analysis on a Memgraph graph.</p>
+      <span class="bubble-small">Looking for a 6-month final-year internship from January 2027</span>
+    </div>
+    <aside class="panel p2 tone-light rv" style="--cp:polygon(4% 0,100% 0,100% 100%,0 100%)" aria-label="Quick stats">
+      <ul class="stat-list">
+        <li><b>3</b><span>internships in AI, backend and automation</span></li>
+        <li><b>3</b><span>podium finishes in 2026: two hackathons and a best-project award</span></li>
+        <li><b>3.6</b><span>GPA out of 4.0</span></li>
+        <li><b>96%</b><span>task success for my pipeline-repair agent</span></li>
+      </ul>
+      <p class="quote">"An agent you can't evaluate is an agent you can't ship."</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ ARCS (TIMELINE) ============ -->
+<section class="arcs tone-light" id="arcs">
+  <div class="ch">
+    <div class="num" aria-hidden="true">物</div>
+    <div><span class="jp">Chapter 2 · The story so far</span><h2>Four arcs</h2></div>
+  </div>
+  <div class="arc-strip">
+    <article class="panel arc rv" style="--cp:polygon(0 0,100% 0,94% 100%,0 100%)">
+      <span class="when">Jul – Aug 2024</span>
+      <h3>Pwn&amp;Patch</h3>
+      <p class="role">Intern</p>
+      <p>First real codebase. Built automations with n8n and learned to make Python do many things at once with multithreading.</p>
+      <span class="arc-no" aria-hidden="true">壱</span>
+    </article>
+    <article class="panel arc rv" style="--cp:polygon(6% 0,100% 0,100% 100%,0 100%)">
+      <span class="when">Jul 2024 – Jan 2025</span>
+      <h3>Optipross</h3>
+      <p class="role">Backend developer</p>
+      <p>Shipped backend features in Python and wrote a lot of pytest. This is where testing stopped being a chore and became a habit.</p>
+      <span class="arc-no" aria-hidden="true">弐</span>
+    </article>
+    <article class="panel arc rv" style="--cp:polygon(0 0,94% 0,100% 100%,0 100%)">
+      <span class="when">Jul – Sep 2026</span>
+      <h3>Unfrauded</h3>
+      <p class="role">Software engineering &amp; AI intern</p>
+      <p>Agentic insurance-fraud analysis. Designed the graph architecture on Memgraph so agents could follow the money between claims, people and providers.</p>
+      <span class="arc-no" aria-hidden="true">参</span>
+    </article>
+    <article class="panel arc rv" style="--cp:polygon(0 0,100% 0,100% 100%,6% 100%)">
+      <span class="when">From Jan 2027</span>
+      <h3>The next arc</h3>
+      <p class="role">Final-year internship (PFE), 6 months</p>
+      <p>Not written yet. If your team builds AI agents, RAG or serious backends, this chapter could be set at your company.</p>
+      <span class="arc-no" aria-hidden="true">四</span>
+    </article>
+  </div>
+</section>
+
+<!-- ============ TECHNIQUES (PROJECTS) ============ -->
+<section class="techniques" id="techniques">
+  <div class="ch">
+    <div class="num" aria-hidden="true">技</div>
+    <div><span class="jp">Chapter 3 · Signature techniques</span><h2>The projects</h2></div>
+    <p>Each one comes with its numbers. Open a panel to see how it works.</p>
+  </div>
+  <div class="tech-list">
+
+    <article class="tech rv">
+      <div class="emblem"><canvas class="burst" aria-hidden="true"></canvas><span class="k" aria-hidden="true">修</span><span class="k-sub">Repair</span></div>
+      <div class="body">
+        <span class="move">Technique: The pipeline-repair agent</span>
+        <h3><a href="https://github.com/alaabousselmi/The-Operator">The Operator</a></h3>
+        <p>A LangGraph agent that finds a failed data-pipeline job, reads its logs, diagnoses the fault, fixes the config and re-runs it in a sandbox. A human approves every write before it happens.</p>
+        <div class="power"><span><b>96%</b>task success, 83 runs</span><span><b>172</b>tests</span><span><b>$0.002</b>per task</span></div>
+        <button class="reveal-btn" aria-expanded="false">How it works</button>
+        <div class="more"><div><ul>
+          <li>One LangGraph state graph: reads go straight to tools, writes stop at a human checkpoint with a diff.</li>
+          <li>A hard stop rule: 12 model calls, 40,000 tokens or 3 identical calls, whichever comes first.</li>
+          <li>11 prompt-injection scenarios. Two attacks worked during the project, and both were fixed in code.</li>
+          <li>Every run traced in LangSmith, with the eval scores attached to each trace.</li>
+        </ul><p class="team-note">Team project. I owned the agent loop: the graph, stop rule, human checkpoint and CLI.</p></div></div>
+      </div>
+    </article>
+
+    <article class="tech rv">
+      <div class="emblem"><canvas class="burst" aria-hidden="true"></canvas><span class="k" aria-hidden="true">書</span><span class="k-sub">Retrieve</span></div>
+      <div class="body">
+        <span class="move">Technique: Answers with receipts</span>
+        <h3><a href="https://github.com/alaabousselmi/The-Librarian">The Librarian</a></h3>
+        <p>A RAG service for FastAPI developers. It searches the docs, Discussions and issues with hybrid BM25 + dense retrieval and a reranker, then answers with a checked citation for every claim, or says "I don't know".</p>
+        <div class="power"><span><b>0.90</b>correctness</span><span><b>0.96</b>citation accuracy</span><span><b>−24%</b>p95 latency</span></div>
+        <button class="reveal-btn" aria-expanded="false">How it works</button>
+        <div class="more"><div><ul>
+          <li>1,539 documents, chunked by markdown structure so code blocks stay whole.</li>
+          <li>Qdrant with dense and sparse vectors, fused with reciprocal rank fusion, then a cross-encoder reranker.</li>
+          <li>13 of 16 unanswerable questions are refused before any LLM call is made.</li>
+          <li>A 120-question eval set, a judge from a different model family, Docker and CI.</li>
+        </ul><p class="team-note">Team project. I built the docs and GitHub loaders, wrote gold questions and the postmortem.</p></div></div>
+      </div>
+    </article>
+
+    <article class="tech rv">
+      <div class="emblem"><canvas class="burst" aria-hidden="true"></canvas><span class="k" aria-hidden="true">心</span><span class="k-sub">Emotion</span></div>
+      <div class="body">
+        <span class="move">Technique: Reading the room</span>
+        <h3><a href="https://github.com/alaabousselmi/AI2emotion">AI2Emotion</a></h3>
+        <p>Speech and text emotion recognition that tracks how emotion changes over the length of a recording, with sliding windows and smoothing to cut the noise. It runs as a REST API and a Streamlit app, and powers an Unreal Engine 5 plugin.</p>
+        <div class="power"><span><b>1st</b>University Best Project Award 2026</span><span><b>7</b>emotions</span></div>
+        <button class="reveal-btn" aria-expanded="false">How it works</button>
+        <div class="more"><div><ul>
+          <li>Audio at 16 kHz, cut into overlapping 1.9 s windows, each averaged over smaller sub-windows.</li>
+          <li>A smoothing pass turns jumpy predictions into a readable emotional timeline.</li>
+          <li>FastAPI endpoints for audio and text, so a game engine can call it live.</li>
+        </ul></div></div>
+      </div>
+    </article>
+
+    <article class="tech rv">
+      <div class="emblem"><canvas class="burst" aria-hidden="true"></canvas><span class="k" aria-hidden="true">試</span><span class="k-sub">Benchmark</span></div>
+      <div class="body">
+        <span class="move">Technique: The fair fight</span>
+        <h3><a href="https://github.com/alaabousselmi/sql-generation-eval">SQL Generation Eval</a></h3>
+        <p>A reproducible benchmark of local LLMs (Qwen2.5-Coder 1.5B, 3B and 7B) writing complex SQL against a 12-table retail database, measuring accuracy, latency and resource use.</p>
+        <div class="power"><span><b>60</b>labelled questions</span><span><b>12</b>tables</span><span><b>0</b>cloud calls</span></div>
+        <button class="reveal-btn" aria-expanded="false">How it works</button>
+        <div class="more"><div><ul>
+          <li>Three seeded SQLite fixtures, so a query has to be right on all of them, not lucky on one.</li>
+          <li>A read-only evaluator that blocks writes, attachments and schema snooping.</li>
+          <li>Every run saved with its exact config, model and raw responses. Model runs are next.</li>
+        </ul></div></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ BATTLE RECORD ============ -->
+<section class="record" id="record">
+  <div class="ch">
+    <div class="num" aria-hidden="true">戦</div>
+    <div><span class="jp">Chapter 4 · Battle record</span><h2>Wins and guilds</h2></div>
+  </div>
+  <div class="wins">
+    <div class="panel win rv"><div class="place">1<sup>st</sup></div><h3>Hackathon 2026</h3><p>CapAI, an agentic investment platform.</p></div>
+    <div class="panel win rv"><div class="place">2<sup>nd</sup></div><h3>Hackathon 2026</h3><p>A personal AI agent that finds your files.</p></div>
+    <div class="panel win rv"><div class="place">1<sup>st</sup></div><h3>Best Project Award 2026</h3><p>Emotion-recognition plugin for Unreal Engine 5.</p></div>
+  </div>
+  <div class="guild">
+    <div><b>IEEE-HKN Honor Society</b>Treasurer, 2025 to now</div>
+    <div><b>IEEE Student Branch</b>Vice chair and MTS project manager, 2024–2025</div>
+    <div><b>Lions Club SMU Nation</b>Member, 2022–2025</div>
+  </div>
+</section>
+
+<!-- ============ ARSENAL ============ -->
+<section class="arsenal tone-light" id="arsenal">
+  <div class="ch">
+    <div class="num" aria-hidden="true">武</div>
+    <div><span class="jp">Chapter 5 · Arsenal</span><h2>What I fight with</h2></div>
+  </div>
+  <div class="scrolls">
+    <div class="scroll rv"><h3><span>智</span>AI and LLMs</h3><div class="chips"><span>LangGraph</span><span>LangChain</span><span>LangSmith</span><span>RAG</span><span>Qdrant</span><span>Memgraph</span><span>Rerankers</span><span>Ollama</span><span>Groq</span><span>LLM evals</span><span>PyTorch</span><span>Transformers</span></div></div>
+    <div class="scroll rv"><h3><span>基</span>Backend</h3><div class="chips"><span>Python</span><span>FastAPI</span><span>REST APIs</span><span>pytest</span><span>SQLite</span><span>PostgreSQL</span><span>n8n</span><span>Multithreading</span></div></div>
+    <div class="scroll rv"><h3><span>城</span>Infrastructure</h3><div class="chips"><span>Docker</span><span>Docker Compose</span><span>Kubernetes</span><span>GitHub Actions</span><span>Linux</span></div></div>
+    <div class="scroll rv"><h3><span>他</span>Also</h3><div class="chips"><span>Deep learning</span><span>RNN / LSTM</span><span>Seq2Seq</span><span>Unreal Engine 5</span><span>Java</span><span>C</span></div></div>
+  </div>
+  <p class="langs"><b>Languages:</b> English (fluent, my engineering degree is taught in English), French (very good), Arabic (native).</p>
+</section>
+
+<!-- ============ FINAL PAGE ============ -->
+<section class="final" id="final">
+  <canvas id="speed2" aria-hidden="true"></canvas>
+  <div class="inner">
+    <div class="jp-big" aria-hidden="true">次回へ続く</div>
+    <h2>The next chapter needs a team</h2>
+    <p>I'm looking for a 6-month final-year internship from January 2027 in AI or backend engineering. If that's your team, let's talk.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/alaabousselmi">See my GitHub</a>
+      <a class="btn ghost" href="https://github.com/alaabousselmi?tab=repositories">Browse the code</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span class="end">完</span>Drawn in HTML by Alaaeddine Bousselmi, Tunis, 2026.</footer>
+
+<script>
+(()=>{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- speed lines (focus lines) ---- */
+function speedLines(cv, opts){
+  const ctx = cv.getContext('2d'); let w,h,lines=[],t=0,cx,cy;
+  function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);
+    cx=w*opts.cx;cy=h*opts.cy;lines=[];const n=opts.n;for(let i=0;i<n;i++)lines.push({a:Math.random()*Math.PI*2,wd:Math.random()*opts.wd+.004,inner:opts.inner+Math.random()*opts.jitter,ph:Math.random()*6.28,sp:.6+Math.random()*1.4});draw();}
+  function draw(){ctx.clearRect(0,0,w,h);const R=Math.hypot(w,h);ctx.fillStyle=opts.color;
+    for(const l of lines){const k=reduce?0:Math.sin(t*l.sp+l.ph)*opts.pulse;const inner=Math.max(40,(l.inner+k)*Math.min(w,h));
+      const a1=l.a-l.wd,a2=l.a+l.wd;ctx.beginPath();
+      ctx.moveTo(cx+Math.cos(l.a)*inner,cy+Math.sin(l.a)*inner);
+      ctx.lineTo(cx+Math.cos(a1)*R,cy+Math.sin(a1)*R);ctx.lineTo(cx+Math.cos(a2)*R,cy+Math.sin(a2)*R);ctx.closePath();ctx.fill();}}
+  function loop(){t+=.016;draw();if(!reduce&&visible)requestAnimationFrame(loop);}
+  let visible=true;
+  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!visible){visible=true;loop();}visible=v;}).observe(cv);
+  addEventListener('resize',size);size();if(!reduce)loop();
+}
+speedLines(document.getElementById('speed'),{cx:.38,cy:.52,n:190,wd:.012,inner:.34,jitter:.12,pulse:.04,color:'#000'});
+speedLines(document.getElementById('speed2'),{cx:.5,cy:.5,n:150,wd:.01,inner:.3,jitter:.1,pulse:.05,color:'#2b2622'});
+document.querySelectorAll('canvas.burst').forEach(c=>speedLines(c,{cx:.5,cy:.5,n:70,wd:.03,inner:.22,jitter:.08,pulse:.03,color:'rgba(0,0,0,.55)'}));
+
+/* ---- scroll progress brush + nav state ---- */
+const brush=document.getElementById('brush');const navLinks=[...document.querySelectorAll('nav a')];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){const m=document.documentElement.scrollHeight-innerHeight;brush.style.transform=`scaleX(${m>0?scrollY/m:0})`;
+  let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=i});navLinks.forEach((a,i)=>a.classList.toggle('on',i===cur));}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---- ink-wipe reveals ---- */
+let pending=[...document.querySelectorAll('.rv')];
+pending.forEach((el,i)=>el.style.transitionDelay=((i%4)*90)+'ms');
+function reveal(){pending=pending.filter(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.9&&r.bottom>0){el.classList.add('in');return false}return true});}
+addEventListener('scroll',reveal,{passive:true});addEventListener('resize',reveal);reveal();
+
+/* ---- expandable technique panels ---- */
+document.querySelectorAll('.reveal-btn').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.tech');const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'How it works';}));
+
+/* ---- ink splat on click ---- */
+if(!reduce) addEventListener('pointerdown',e=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','-50 -50 100 100');s.classList.add('splat');
+  let d='';const n=11;for(let i=0;i<n;i++){const a=i/n*6.283,r=(i%2?14:30)+Math.random()*10;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1);}d+='Z';
+  s.innerHTML=`<path d="${d}" fill="${Math.random()<.3?'#c8102e':'#000'}"/>`+[0,1,2].map(()=>{const a=Math.random()*6.28,r=34+Math.random()*12;return `<circle cx="${Math.cos(a)*r}" cy="${Math.sin(a)*r}" r="${2+Math.random()*4}" fill="#000"/>`}).join('');
+  s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),650);});
+})();
+</script>
+</body>
+</html>
