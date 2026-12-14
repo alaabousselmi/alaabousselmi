@@ -83,12 +83,13 @@ export function PlateIndex() {
             aria-label="Index of plates"
           >
             <div className="night absolute inset-0" onClick={() => setOpen(false)} />
+            <div className="absolute inset-0 overflow-y-auto" data-lenis-prevent onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
             <motion.nav
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 20, opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="relative mx-auto flex h-full max-w-4xl flex-col justify-center px-6"
+              className="relative mx-auto flex min-h-full max-w-4xl flex-col justify-center px-6 py-20"
             >
               <button autoFocus onClick={() => setOpen(false)} className="absolute right-5 top-5 grid h-11 w-11 place-items-center border border-gold/40 text-parchment hover:bg-gold hover:text-forest" aria-label="Close index"><X size={20} /></button>
               <p className="annot text-gold/80">Index of plates</p>
@@ -107,6 +108,7 @@ export function PlateIndex() {
                 ))}
               </ol>
             </motion.nav>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

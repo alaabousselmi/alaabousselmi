@@ -17,7 +17,7 @@ export function Contact() {
   ];
   return (
     <section id="contact" className="paper relative isolate overflow-hidden px-5 py-24 md:px-12 md:py-36 lg:px-20" aria-label="Send word">
-      <div aria-hidden className="absolute bottom-0 right-0 -z-10 hidden h-[95%] w-[46%] lg:block">
+      <div aria-hidden className="absolute bottom-0 right-0 -z-10 hidden h-[95%] w-[46%] [mask-image:linear-gradient(180deg,transparent,black_30%)] lg:block">
         <Plate id="albatross" alt="" treatment="ink" sizes="46vw" className="h-full w-full opacity-40 [mask-image:linear-gradient(90deg,transparent,black_35%)]" />
       </div>
       <PlateHeading numeral="VIII" title="Send Word" lede="If you are building intelligent systems and need someone for the next expedition, write to me." />

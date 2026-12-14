@@ -39,7 +39,7 @@ export function SkillTree() {
     <section id="skills" className="night on-dark relative isolate overflow-hidden px-5 py-24 md:px-12 md:py-36 lg:px-20" aria-label="The Skill Tree">
       <PlateHeading numeral="VII" title="The Skill Tree" dark lede="Three constellations of confirmed skills. No percentages: select a star to see where it was used, or pick an expedition to light up the skills it needed." />
 
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_20rem]">
+      <div className="mx-auto grid max-w-7xl gap-10 xl:grid-cols-[1fr_20rem]">
         <div className="relative aspect-[1000/640] overflow-hidden rounded-[1.5rem] border border-gold/25">
           <Plate id="planisphere" alt="" treatment="negative" sizes="70vw" className="absolute inset-0 opacity-30" />
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(farthest-side,transparent_55%,#16241d)]" />
