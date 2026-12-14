@@ -1,0 +1,80 @@
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --parchment: #e8dec6;
+  --ink: #1d1c18;
+  --forest: #16241d;
+  --gold: #be9e5c;
+  --bronze: #8c5a2e;
+  color-scheme: light;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  @apply bg-parchment text-ink font-sans antialiased;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+::selection { background: #be9e5c; color: #16241d; }
+
+:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; border-radius: 2px; }
+.on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--gold); }
+
+/* Paper: layered noise + foxing, generated, no image request */
+.paper {
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(120, 88, 40, 0.18) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .2 0 0 0 .22 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+.night {
+  background-color: #16241d;
+  background-image:
+    radial-gradient(110% 80% at 50% 30%, rgba(44, 69, 54, 0.55), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .75 0 0 0 0 .65 0 0 0 0 .4 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  color: #e8dec6;
+}
+
+/* Plate treatments: unify engravings into the archive's palette */
+.plate-ink { filter: grayscale(1) sepia(0.35) contrast(1.08) brightness(1.02); mix-blend-mode: multiply; }
+.plate-color { filter: sepia(0.25) saturate(0.75) contrast(1.02); mix-blend-mode: multiply; }
+.plate-night { filter: grayscale(1) sepia(0.6) hue-rotate(40deg) brightness(0.75) contrast(1.15); mix-blend-mode: luminosity; }
+.plate-negative { filter: grayscale(1) invert(1) sepia(1) saturate(0.55) hue-rotate(5deg) brightness(0.85) contrast(1.1); mix-blend-mode: screen; }
+
+/* Typographic voice */
+.display { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; letter-spacing: -0.01em; line-height: 0.95; }
+.annot { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.02em; }
+.hairline { background-image: linear-gradient(currentColor, currentColor); background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 100%; }
+
+/* Underline that draws like ink */
+.ink-link { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .35s ease; }
+.ink-link:hover, .ink-link:focus-visible { background-size: 100% 1px; }
+
+/* Deckled edge for paper panels */
+.deckle { clip-path: polygon(0 1%, 3% 0, 12% 1%, 25% 0, 40% 0.6%, 55% 0, 70% 0.8%, 86% 0, 100% 1%, 99.4% 20%, 100% 45%, 99.5% 70%, 100% 99%, 85% 100%, 66% 99.3%, 48% 100%, 30% 99.4%, 12% 100%, 0 99%, 0.6% 75%, 0 50%, 0.5% 25%); }
+
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--ink); color: var(--parchment); padding: .5rem 1rem; }
+.skip-link:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

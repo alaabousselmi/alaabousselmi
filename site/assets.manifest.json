@@ -1,0 +1,12 @@
+{
+  "note": "Public-domain plates from Wikimedia Commons. Downloaded and converted to WebP by scripts/fetch-assets.mjs at build time.",
+  "plates": [
+    { "id": "tunis-1573", "file": "Tunis, 1573.jpg", "widths": [1400, 2400], "title": "Tunis in 1573", "creator": "From a map in the British Museum, reproduced in Stanley Lane-Poole, The Story of the Barbary Corsairs (1890)", "license": "Public domain" },
+    { "id": "tunis-1560", "file": "Ca. 1560 view of Tunis by Agostino Veneziano.jpg", "widths": [900, 1600], "title": "View of Tunis, c. 1560", "creator": "Agostino Veneziano", "license": "Public domain" },
+    { "id": "portolan", "file": "Mediterranean chart fourteenth century2.jpg", "widths": [1400, 2600], "title": "Portolan chart of the Mediterranean, c. 1320–1350", "creator": "Anonymous, probably Genoese", "license": "Public domain" },
+    { "id": "dore-forest", "file": "Orlando Furioso 60.jpg", "widths": [949], "title": "Orlando Furioso, plate 60", "creator": "Gustave Doré", "license": "Public domain" },
+    { "id": "carthage", "file": "New-York Mirror The Ruins of Carthage 1841.jpg", "widths": [1400, 2400], "title": "The Ruins of Carthage (1841)", "creator": "Painted by William Linton, engraved by A. Dick", "license": "Public domain" },
+    { "id": "planisphere", "file": "Cellarius Harmonia Macrocosmica - Planisphaerium Ptolemaicum.jpg", "widths": [1400, 2400], "title": "Planisphaerium Ptolemaicum, Harmonia Macrocosmica (1661)", "creator": "Andreas Cellarius", "license": "Public domain" },
+    { "id": "albatross", "file": "Rime of the Ancient Mariner-Albatross-Dore.jpg", "widths": [900, 1600], "title": "The Rime of the Ancient Mariner (1876)", "creator": "Gustave Doré", "license": "Public domain" }
+  ]
+}
