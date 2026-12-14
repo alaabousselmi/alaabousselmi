@@ -13,6 +13,10 @@
   <img src="https://komarev.com/ghpvc/?username=alaabousselmi&style=flat-square&color=7c3aed&label=Profile+views" alt="Profile views"/>
 </p>
 
+<p align="center">
+  <a href="https://alaabousselmi.github.io/alaabousselmi/"><img src="https://img.shields.io/badge/%E2%9B%A9%20Read%20my%20portfolio-Manga%20edition-c8102e?style=for-the-badge&labelColor=000000" alt="Read my portfolio, manga edition"/></a>
+</p>
+
 ---
 
 ### 👋 About me
