@@ -29,7 +29,7 @@ export function Contact() {
         transition={{ duration: 1, ease: [0.2, 0.7, 0.2, 1] }}
         className="relative max-w-3xl bg-[#efe6d0] p-7 shadow-[0_30px_60px_-30px_rgba(60,40,15,.55)] md:p-12"
       >
-        <WaxSeal mark="AB" className="absolute -right-6 -top-8 h-24 w-24 rotate-12 md:h-28 md:w-28" />
+        <WaxSeal mark="AB" className="absolute -right-2 -top-8 h-20 w-20 md:-right-6 md:h-24 md:w-24 rotate-12 md:h-28 md:w-28" />
         <p className="display text-2xl italic text-ink-soft">To whoever reads this,</p>
         <p className="mt-4 max-w-[52ch] text-lg">
           I'm looking for a six-month final-year internship from January 2027, in AI engineering: agents, graphs,
@@ -37,8 +37,8 @@ export function Contact() {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href={`mailto:${identity.email}`} className="display bg-ink px-6 py-3 text-2xl text-parchment transition-colors hover:bg-bronze">
-            {identity.email}
+          <a href={`mailto:${identity.email}`} className="display max-w-full bg-ink px-5 py-3 text-xl text-parchment transition-colors hover:bg-bronze md:px-6 md:text-2xl">
+            {identity.email.split('@')[0]}<wbr />@{identity.email.split('@')[1]}
           </a>
           <button onClick={copy} className="annot inline-flex items-center gap-2 border border-ink/40 px-4 py-3 hover:border-ink" aria-live="polite">
             {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}

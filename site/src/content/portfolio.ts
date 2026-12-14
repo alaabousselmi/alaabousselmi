@@ -18,7 +18,7 @@ export const identity = {
   coords: '36°48′N 10°11′E',
   oneLiner:
     'Final-year software engineering student building agentic AI systems that solve real problems, and the backends that keep them reliable.',
-  email: 'alaaeddine@bousselmi.tn',
+  email: 'alaaeddine.bousselmi@medtech.tn',
   linkedin: 'https://www.linkedin.com/in/alaa-bousselmi-77036a29a',
   github: 'https://github.com/alaabousselmi',
   availability: 'Looking for a six-month final-year internship (PFE) from January 2027.',

@@ -6,6 +6,7 @@ import { CompassRose } from './CompassRose';
 import { lockScroll, scroll } from '../lib/scroll';
 
 function go(id: string) {
+  history.replaceState(null, '', `#${id}`);
   const el = document.getElementById(id);
   if (!el) return;
   if (scroll.lenis) scroll.lenis.scrollTo(el, { offset: 0, duration: 1.4 });
@@ -37,30 +38,6 @@ export function PlateIndex() {
 
   return (
     <>
-      {/* Desktop: latitude scale on the right edge */}
-      <nav aria-label="Plates" className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 lg:block">
-        <ol className="flex flex-col items-end gap-1">
-          {plates.map((p) => {
-            const on = p.id === active;
-            return (
-              <li key={p.id}>
-                <a
-                  href={`#${p.id}`}
-                  onClick={(e) => { e.preventDefault(); go(p.id); }}
-                  aria-current={on ? 'true' : undefined}
-                  className="group flex items-center gap-2 py-1"
-                >
-                  <span className={`annot rounded-sm bg-parchment/90 px-1.5 py-0.5 text-ink shadow-sm transition-opacity opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100`}>
-                    {p.name}
-                  </span>
-                  <span className={`block h-px bg-current transition-all ${on ? 'w-8 text-bronze' : 'w-4 text-ink/40'} mix-blend-difference`} style={{ color: on ? '#be9e5c' : '#8a8578' }} />
-                </a>
-              </li>
-            );
-          })}
-        </ol>
-      </nav>
-
       {/* Index button (all sizes) */}
       <button
         onClick={() => setOpen(true)}
