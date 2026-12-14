@@ -93,7 +93,7 @@ export function Atlas() {
       <span id="atlas-title" className="sr-only">The Atlas</span>
 
       {/* Desktop: interactive chart */}
-      <div className="mx-auto hidden max-w-7xl gap-10 lg:grid lg:grid-cols-[1fr_20rem]">
+      <div className="mx-auto hidden max-w-7xl gap-10 lg:grid xl:grid-cols-[1fr_20rem]">
         <div ref={ref} className="relative aspect-[1000/640] overflow-hidden border border-ink/30 bg-parchment-deep shadow-[inset_0_0_80px_rgba(90,60,20,.35)]">
           <Plate id="portolan" alt="" treatment="color" sizes="70vw" className="absolute inset-0 opacity-75" />
           <div aria-hidden className="absolute inset-3 border border-ink/25" />
@@ -112,11 +112,11 @@ export function Atlas() {
                     onFocus={() => setActive(m.id)}
                     aria-pressed={on}
                     aria-label={`${m.title}, ${m.when}`}
-                    className={`group relative grid h-11 w-11 place-items-center rounded-full transition-colors ${on ? 'bg-ink text-parchment' : 'bg-parchment/85 text-ink hover:bg-ink hover:text-parchment'} shadow-[0_0_0_1px_rgba(29,28,24,.5)]`}
+                    className={`group relative grid h-11 w-11 ${on ? 'z-20' : 'hover:z-30'} place-items-center rounded-full transition-colors ${on ? 'bg-ink text-parchment' : 'bg-parchment/85 text-ink hover:bg-ink hover:text-parchment'} shadow-[0_0_0_1px_rgba(29,28,24,.5)]`}
                   >
                     <KindGlyph kind={m.kind} />
                     {on && !reduce && <span aria-hidden className="absolute inset-0 animate-ping rounded-full border border-bronze" />}
-                    <span className={`annot pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap bg-parchment/90 px-1.5 py-0.5 ${on ? 'text-ink' : 'text-ink-soft'}`}>
+                    <span className={`annot pointer-events-none absolute left-1/2 top-full z-10 mt-2 -translate-x-1/2 whitespace-nowrap bg-parchment px-1.5 py-0.5 text-ink shadow-sm transition-opacity ${on ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
                       {m.title}
                     </span>
                   </button>
@@ -127,7 +127,7 @@ export function Atlas() {
           <div className="annot absolute bottom-5 left-6 text-ink-soft">Base chart: Genoese portolan, c. 1320–1350</div>
         </div>
 
-        <div className="flex flex-col justify-between border-l border-ink/25 pl-8">
+        <div className="flex flex-col justify-between border-ink/25 xl:border-l xl:pl-8">
           <div className="min-h-[16rem]">
             <AnimatePresence mode="wait">
               <Detail m={current} />

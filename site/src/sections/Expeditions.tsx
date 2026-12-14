@@ -22,11 +22,10 @@ export function Expeditions() {
   return (
     <section id="expeditions" className="night on-dark relative isolate overflow-hidden px-5 py-24 md:px-12 md:py-36 lg:px-20" aria-label="The Expeditions">
       {/* Into the forest: the light paper gives way to the dark plate */}
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[95vh] [mask-image:linear-gradient(180deg,black_40%,transparent)]">
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[95vh] [mask-image:linear-gradient(180deg,transparent_0%,black_18%,black_45%,transparent_100%)]">
         <Plate id="dore-forest" alt="" treatment="night" sizes="100vw" className="h-full w-full opacity-60" imgClassName="object-[50%_30%]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(22,36,29,.15)_0%,rgba(22,36,29,.55)_100%)]" />
       </div>
-      <div aria-hidden className="absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,#e8dec6,transparent)] opacity-90" />
 
       <PlateHeading numeral="IV" title="The Expeditions" dark lede="Six expeditions, each into different territory. Open a folio to read the full dossier: the problem, my part in it, and the decisions that mattered." />
 

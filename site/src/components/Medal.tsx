@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 /** Original engraved medal: laurel ring, legend on a circular path, rank at centre. */
-export function Medal({ rank, legend, tone = 'gold' }: { rank: string; legend: string; tone?: 'gold' | 'bronze' }) {
+export function Medal({ rank, legend, year, tone = 'gold' }: { rank: string; legend: string; year: string; tone?: 'gold' | 'bronze' }) {
   const id = useId().replace(/:/g, '');
   const c = tone === 'gold' ? ['#e3c98a', '#be9e5c', '#7a5f2c'] : ['#d6a679', '#a46d3c', '#5e3a1a'];
   const leaves = Array.from({ length: 22 }, (_, i) => i);
@@ -13,7 +13,7 @@ export function Medal({ rank, legend, tone = 'gold' }: { rank: string; legend: s
           <stop offset=".55" stopColor={c[1]} />
           <stop offset="1" stopColor={c[2]} />
         </radialGradient>
-        <path id={`t${id}`} d="M120,120 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" />
+        <path id={`t${id}`} d="M34,120 a86,86 0 0,1 172,0" />
         <pattern id={`h${id}`} width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="3" stroke={c[2]} strokeWidth=".6" strokeOpacity=".35" />
         </pattern>
@@ -23,9 +23,11 @@ export function Medal({ rank, legend, tone = 'gold' }: { rank: string; legend: s
       <circle cx="120" cy="120" r="108" fill="none" stroke={c[2]} strokeWidth="1.5" />
       <circle cx="120" cy="120" r="70" fill="none" stroke={c[2]} strokeWidth="1.2" />
       <circle cx="120" cy="120" r="66" fill="none" stroke={c[0]} strokeWidth=".8" strokeOpacity=".7" />
-      <text fontFamily="Cormorant Garamond, serif" fontSize="15" letterSpacing="2.2" fill={c[2]} fontWeight="600">
+      <text fontFamily="Cormorant Garamond, serif" fontSize={legend.length > 24 ? 13.5 : 16} letterSpacing={legend.length > 24 ? 1.2 : 2} fill={c[2]} fontWeight="600">
         <textPath href={`#t${id}`} startOffset="50%" textAnchor="middle">{legend}</textPath>
       </text>
+      <text x="120" y="211" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="17" letterSpacing="3" fill={c[2]} fontWeight="600">{year}</text>
+      <path d="M70 199 h22 M148 199 h22" stroke={c[2]} strokeWidth="1" />
       {/* laurel */}
       {leaves.map((i) => {
         const side = i < 11 ? -1 : 1;

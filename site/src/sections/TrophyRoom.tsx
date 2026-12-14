@@ -30,7 +30,7 @@ function MedalCase({ t, i }: { t: Trophy; i: number }) {
           whileHover={reduce || flipped ? undefined : { rotateY: 14, rotateX: -6 }}
         >
           <span className="absolute inset-0 [backface-visibility:hidden]">
-            <Medal rank={t.rank} legend={`${t.title.toUpperCase()} · ${t.event.toUpperCase()} · ${t.year}`} tone={big ? 'gold' : 'bronze'} />
+            <Medal rank={t.rank} legend={`${t.title} · ${t.event}`.toUpperCase()} year={t.year} tone={big ? 'gold' : 'bronze'} />
           </span>
           <span className="absolute inset-[5%] grid place-items-center rounded-full bg-[radial-gradient(circle_at_40%_35%,#d9bf86,#9a7c42_60%,#5e4520)] p-8 text-forest [backface-visibility:hidden] [transform:rotateY(180deg)]">
             <span>

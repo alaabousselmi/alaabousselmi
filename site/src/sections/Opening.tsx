@@ -106,13 +106,13 @@ export function Opening() {
           transition={{ duration: 3.2, ease: [0.2, 0.6, 0.2, 1] }}
           className="absolute inset-0"
         >
-          <Plate id="tunis-1573" alt="Engraved map of Tunis and the Goletta in 1573, with ships in the bay" priority className="h-full w-full opacity-[0.55]" imgClassName="object-[50%_40%]" />
+          <Plate id="tunis-1573" alt="Engraved map of Tunis and the Goletta in 1573, with ships in the bay" priority className="h-full w-full opacity-[0.42]" imgClassName="object-[50%_40%]" />
         </motion.div>
         <Loupe box={plateBox} />
       </motion.div>
 
       <RhumbLines key={narrow ? "n" : "w"} cx={narrow ? 930 : 1230} cy={narrow ? 175 : 330} rose={narrow ? 170 : 300} />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_80%_at_25%_75%,rgba(232,222,198,.95)_15%,rgba(232,222,198,.55)_50%,transparent_75%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(85%_90%_at_22%_70%,rgba(232,222,198,.97)_25%,rgba(232,222,198,.75)_55%,rgba(232,222,198,.15)_85%)]" />
 
       {/* Map margin annotations */}
       <div className="annot pointer-events-none absolute left-5 top-5 text-ink-soft md:left-8 md:top-7">
